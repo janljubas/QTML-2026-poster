@@ -1,0 +1,13 @@
+{
+  "name": "qtml-2026-decoding-islands",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QTML 2026 poster and a playable guide to quantum decoding algorithms",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "build:reading": "node scripts/build-reading.cjs",
+    "build:group": "node scripts/build-group.cjs",
+    "test:game": "node scripts/test-game.cjs"
+  }
+}

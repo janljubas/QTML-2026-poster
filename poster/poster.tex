@@ -1,0 +1,134 @@
+% Compile with pdfLaTeX. The page and all figures are vector graphics.
+% A0 portrait: chosen by the presenter; conference specification not verified.
+\documentclass{article}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{helvet}
+\renewcommand\familydefault{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{qrcode}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Quantum Decoding Algorithms: Quantum Speedups in Optimization},pdfauthor={Jan Ljubas and Tim Byrnes}}
+\definecolor{ink}{HTML}{101B36}
+\definecolor{mint}{HTML}{5CF2C2}
+\definecolor{coral}{HTML}{FF795B}
+\definecolor{paper}{HTML}{F7F9FC}
+\definecolor{muted}{HTML}{B7C3D8}
+\definecolor{line}{HTML}{33415E}
+\definecolor{teal}{HTML}{087F67}
+\definecolor{slate}{HTML}{4B5C76}
+\newcommand{\sz}[1]{\fontsize{#1}{#1}\selectfont}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\pagestyle{empty}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={inner sep=0pt,outer sep=0pt,text=paper,font=\sffamily}]
+\fill[ink] (0,0) rectangle (841,1189);
+
+% A discrete path around the page connects the print to the game world.
+\draw[line,line width=1.1pt] (810,40)--(810,182)--(792,182)--(792,402)--(810,402)--(810,716);
+\draw[line,line width=1.1pt] (29,190)--(29,428)--(45,428)--(45,707)--(29,707)--(29,1095);
+\fill[mint] (806,36) rectangle (814,44);
+\fill[coral] (25,186) rectangle (33,194);
+\fill[mint] (788,398) rectangle (796,406);
+
+\node[anchor=north west,text=mint,font=\sz{29}\bfseries] at (55,42) {QTML 2026};
+\node[anchor=north east,text=muted,font=\sz{25}] at (786,43) {STELLENBOSCH \quad 6--11 DECEMBER};
+\draw[line,line width=1.5pt] (55,64)--(786,64);
+
+\node[anchor=north west,align=left,font=\sz{87}\bfseries] at (55,91) {A shortcut through\\[6mm]classical codes.};
+\node[anchor=north west,text=muted,font=\sz{32}] at (57,174) {Quantum optimization, viewed from the other side.};
+
+% FIGURE 1: a conceptual, explicitly labelled state-preparation pipeline.
+\node[anchor=north west,text=mint,font=\sz{28}\bfseries] at (55,226) {PREPARE};
+\node[anchor=north west,text=mint,font=\sz{28}\bfseries] at (325,226) {DECODE};
+\node[anchor=north west,text=mint,font=\sz{28}\bfseries] at (602,226) {INTERFERE};
+
+% Coherently labelled error/syndrome pairs.
+\foreach \yy/\aa/\bb in {270/001/101,291/010/110,312/100/011}{
+  \node[anchor=west,font=\sz{31}] at (61,\yy) {$\ket{\aa}_{E}\ket{\bb}_{S}$};
+}
+\draw[muted,line width=1.5pt] (55,259)--(51,259)--(51,325)--(55,325);
+\draw[muted,line width=1.5pt] (216,259)--(220,259)--(220,325)--(216,325);
+\node[anchor=north west,text=muted,font=\sz{25},align=left] at (55,344) {Weighted errors;\\[3mm]compute their syndromes.};
+
+\draw[-{Stealth[length=6mm,width=5mm]},line width=2.4pt,color=muted] (237,291)--(283,291);
+
+% Pixel portal = reversible decoder. No measurement takes place here.
+\draw[mint,line width=3.2pt] (331,255)--(331,248)--(453,248)--(453,255)--(461,255)--(461,325)--(453,325)--(453,333)--(331,333)--(331,325)--(323,325)--(323,255)--cycle;
+\node[align=center,font=\sz{34},text=mint] at (392,290) {$\ket{y}_{E}\ket{B^{T}y}_{S}$\\[2mm]$\downarrow$\\[2mm]$\ket{0}_{E}\ket{B^{T}y}_{S}$};
+\node[anchor=north west,text=muted,font=\sz{25},align=left] at (325,344) {Erase the error register\\[3mm]with a coherent decoder.};
+\draw[-{Stealth[length=6mm,width=5mm]},line width=2.4pt,color=muted] (489,291)--(546,291);
+\node[text=muted,font=\sz{23}] at (517,275) {QFT};
+
+% A schematic distribution, not sampled or simulated data.
+\foreach \xx/\hh in {604/7,624/11,644/17,664/28,684/44,704/61,724/77,744/89}{
+  \fill[mint] (\xx,328) rectangle (\xx+12,328-\hh);
+}
+\draw[muted,line width=1.3pt] (598,332)--(763,332);
+\node[anchor=north west,text=muted,font=\sz{25},align=left] at (602,344) {Bias measurement toward\\[3mm]high-scoring solutions.};
+\node[anchor=north west,text=muted,font=\sz{21}] at (55,390) {Conceptual pipeline; weighted amplitudes suppressed. Bars are schematic.};
+\node[anchor=north east,text=mint,font=\sz{32}] at (786,395) {$\Pr(x)\propto |P(f(x))|^2$};
+
+% Title and QR form the physical centre of the poster.
+\draw[line,line width=1.5pt] (55,438)--(786,438);
+\node[anchor=north west,text=muted,font=\sz{25}] at (55,460) {A TUTORIAL BY JAN LJUBAS AND TIM BYRNES};
+\node[anchor=north west,font=\sz{139}\bfseries] at (52,483) {Quantum};
+\node[anchor=north west,font=\sz{139}\bfseries] at (52,536) {Decoding};
+\node[anchor=north west,font=\sz{139}\bfseries,text=mint] at (52,589) {Algorithms};
+\node[anchor=north west,font=\sz{36}] at (57,657) {Quantum Speedups in Optimization};
+
+% White surround preserves the QR's quiet zone and strong contrast.
+\fill[paper] (610,505) rectangle (786,681);
+\node[anchor=north west,text=ink] at (626,521) {\qrcode[height=144mm,level=M]{https://janljubas.github.io/QTML-2026-poster/}};
+\node[anchor=north,text=mint,font=\sz{30}\bfseries] at (698,698) {ENTER THE WORLD};
+\node[anchor=north,text=muted,font=\sz{23}] at (698,714) {Paper \textbullet\ ideas \textbullet\ playable links};
+\node[anchor=north,text=muted,font=\sz{18}] at (698,731) {janljubas.github.io/QTML-2026-poster/};
+\node[anchor=north west,text=muted,align=left,font=\sz{23}] at (57,691) {University of Copenhagen \textbullet\ NYU Shanghai\\[3mm]New York University \textbullet\ NYU Abu Dhabi};
+
+% FIGURE 2: quantitative asymptotic OPI performance, not experimental data.
+\fill[paper] (55,756) rectangle (786,1054);
+\node[anchor=north west,text=ink,font=\sz{37}\bfseries] at (76,778) {Structure changes what is reachable.};
+\node[anchor=north west,text=slate,font=\sz{25}] at (77,800) {Optimal Polynomial Intersection: fit a polynomial to finite-field target sets.};
+
+% Plot extent x=109..462, y=1004..840; horizontal rho=n/p in [0,1].
+\foreach \v/\lab in {0.5/50,0.75/75,1/100}{
+ \pgfmathsetmacro{\py}{1004-(\v-0.5)*328}
+ \draw[ink!13,line width=1pt] (109,\py)--(462,\py);
+ \node[anchor=east,text=slate,font=\sz{22}] at (99,\py) {\lab\%};
+}
+\draw[ink!40,line width=1.5pt] (109,840)--(109,1004)--(462,1004);
+\foreach \v in {0,0.5,1}{
+ \pgfmathsetmacro{\px}{109+353*\v}
+ \node[anchor=north,text=slate,font=\sz{22}] at (\px,1012) {\v};
+}
+\node[anchor=south west,text=slate,font=\sz{23}] at (109,834) {Expected fraction of constraints satisfied};
+\node[anchor=north,text=slate,font=\sz{23}] at (285,1030) {Variables / constraints, $n/p$};
+\draw[coral,line width=4pt] (109,1004)--(462,840);
+\draw[teal,line width=5pt] plot[domain=0:1,samples=180] ({109+353*\x},{1004-164*sqrt(2*\x-\x*\x)});
+\draw[ink!40,line width=1.3pt,dash pattern=on 3pt off 4pt] (144.3,1004)--(144.3,917.5);
+\fill[teal] (144.3,932.5149) circle[radius=2.7mm];
+\fill[coral] (144.3,987.6) circle[radius=2.7mm];
+\node[anchor=west,text=teal,font=\sz{26}\bfseries] at (271,861) {DQI};
+\node[anchor=west,text=slate,font=\sz{25}] at (315,933) {Prange baseline};
+
+\node[anchor=north west,text=teal,font=\sz{85}\bfseries] at (510,842) {71.8\%};
+\node[anchor=north west,text=ink,font=\sz{27}] at (514,881) {DQI with Reed--Solomon decoding};
+\node[anchor=north west,text=coral,font=\sz{65}\bfseries] at (512,907) {55\%};
+\node[anchor=north west,text=ink,font=\sz{27}] at (514,940) {Prange's classical baseline};
+\node[anchor=north west,text=slate,align=left,font=\sz{24}] at (514,968) {Balanced OPI: $|T_i|/p\simeq 1/2$, $n/p=0.1$.\\[3mm]Asymptotic theory, not hardware data.\\[3mm]Jordan et al., Nature (2025).};
+
+\node[anchor=north west,text=mint,font=\sz{31}\bfseries] at (55,1080) {THE DECODER IS THE LEVER.};
+\node[anchor=north west,text=paper,font=\sz{27}] at (55,1101) {Efficient decoding can unlock efficient quantum optimization.};
+\node[anchor=north west,text=coral,font=\sz{29}\bfseries] at (55,1126) {THE ADVANTAGE IS STRUCTURE-DEPENDENT.};
+\node[anchor=north west,text=muted,font=\sz{25}] at (55,1145) {Evidence for OPI speedups over known classical methods; no blanket optimization speedup.};
+\node[anchor=south west,text=muted,font=\sz{18}] at (55,1174) {Review: arXiv:2605.00312 \quad DQI: doi:10.1038/s41586-025-09527-5};
+\node[anchor=south east,text=muted,font=\sz{18}] at (786,1174) {DRAFT v0.1 \textbullet\ A0 PORTRAIT};
+\end{scope}
+\end{tikzpicture}
+\end{document}
