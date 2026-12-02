@@ -45,7 +45,7 @@ const FIELD_NOTES = [
     title:'Ideas grow<br>through conversation.',
     lead:'Meet the research context beyond this poster.',
     body:`<p>Meet <strong>The Quantum Quintet group at SJTU</strong>, Nana Liu’s research group at Shanghai Jiao Tong University.</p><p>The group website introduces its research themes, people, publications, and ways to get in touch, with links to verified public information. Its content and design are an editable starting point for the group.</p><div class="callout">The group website is an <strong>unofficial draft template</strong>, not an institutional publication.</div><p>For the authorship and affiliations of this review, consult the paper itself.</p>`,
-    links:[{label:'Visit the research-group website draft',url:'group/'}],source:'Group identity supplied by Jan Ljubas. Further sources are recorded on the group page.'
+    links:[{label:'Visit the research-group website draft',url:'https://janljubas.github.io/QTML-2026-poster/group/'}],source:'Group identity supplied by Jan Ljubas. Further sources are recorded on the group page.'
   },
   {
     id:'unitary',label:'UnitaryLab',subtitle:'Scientific computing',category:'BEYOND THE POSTER · UNITARYLAB',color:'#f4c76c',
