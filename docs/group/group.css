@@ -36,3 +36,8 @@
   .home-research { padding-block: 32px 38px; }
   .connections-single { grid-template-columns: 1fr; }
 }
+
+/* Frame the original photographs without modifying their image files. */
+.portrait-frame { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #e3e9ed; }
+.portrait-frame .portrait { position: absolute; width: var(--portrait-size, 100%); height: var(--portrait-size, 100%); max-width: none; left: var(--portrait-left, 0%); top: var(--portrait-top, 0%); object-fit: cover; object-position: var(--portrait-position, 50% 50%); }
+@media(max-width:420px) { .person-card > .portrait-frame { max-width: 350px; } }

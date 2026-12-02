@@ -2,12 +2,12 @@ module.exports = {
   name: "The Quantum Quintet",
   subtitle: "Nana Liu group · SJTU",
   people: [
-    { id:"nana-liu", name:"Nana Liu", role:"Principal investigator", initials:"NL", photo:null, alt:"", bio:"Nana Liu is a principal investigator at Shanghai Jiao Tong University’s Institute of Natural Sciences. Her research connects quantum algorithms, scientific computing, quantum machine learning and continuous-variable quantum information. She received her doctorate from the University of Oxford in 2016, followed by postdoctoral research in Singapore.", links:[["SJTU profile","https://gc.sjtu.edu.cn/about/faculty-staff/faculty-directory/faculty-detail/3755/"],["Personal website","https://nanaliu.weebly.com/"]] },
-    { id:"phd-1", name:null, role:"PhD researcher", initials:"", photo:null, alt:"", bio:null, links:[] },
-    { id:"phd-2", name:null, role:"PhD researcher", initials:"", photo:null, alt:"", bio:null, links:[] },
-    { id:"phd-3", name:null, role:"PhD researcher", initials:"", photo:null, alt:"", bio:null, links:[] },
-    { id:"phd-4", name:null, role:"PhD researcher", initials:"", photo:null, alt:"", bio:null, links:[] },
-    { id:"phd-5", name:null, role:"PhD researcher", initials:"", photo:null, alt:"", bio:null, links:[] }
+    { id:"nana-liu", name:"Nana Liu", role:"Principal investigator", initials:"NL", photo:"photos/nana-liu.jpg", photoX:50, photoY:10, photoZoom:1, alt:"Portrait of Nana Liu", bio:"Nana Liu is a principal investigator at Shanghai Jiao Tong University’s Institute of Natural Sciences. Her research connects quantum algorithms, scientific computing, quantum machine learning and continuous-variable quantum information. She received her doctorate from the University of Oxford in 2016, followed by postdoctoral research in Singapore.", links:[["SJTU profile","https://gc.sjtu.edu.cn/about/faculty-staff/faculty-directory/faculty-detail/3755/"],["Personal website","https://nanaliu.weebly.com/"]] },
+    { id:"phd-1", name:"Xiajie Huang", role:"PhD researcher", initials:"XH", photo:"photos/xiajie-huang.jpg", photoX:50, photoY:30, photoZoom:1, alt:"Portrait of Xiajie Huang", bio:null, links:[] },
+    { id:"phd-2", name:"Yewei Yuan", role:"PhD researcher", initials:"YY", photo:"photos/yewei-yuan.jpg", photoX:60, photoY:55, photoZoom:1.5, alt:"Portrait of Yewei Yuan", bio:null, links:[] },
+    { id:"phd-3", name:"Nikita Guseynov", role:"PhD researcher", initials:"NG", photo:"photos/nikita-guseynov.jpg", photoX:50, photoY:65, photoZoom:1.2, alt:"Portrait of Nikita Guseynov", bio:null, links:[] },
+    { id:"phd-4", name:"Jan Ljubas", role:"PhD researcher", initials:"JL", photo:"photos/jan-ljubas.jpg", photoX:75, photoY:80, photoZoom:2.3, alt:"Portrait of Jan Ljubas", bio:null, links:[] },
+    { id:"phd-5", name:"Harry Lv", role:"PhD researcher", initials:"HL", photo:null, alt:"", bio:null, links:[] }
   ],
   papers: [
     {id:"hamilton-jacobi",year:2026,topics:["algorithms"],title:"Quantum algorithms for viscosity solutions to nonlinear Hamilton–Jacobi equations based on an entropy penalisation method",authors:"Shi Jin · Nana Liu",venue:"PNAS",url:"https://arxiv.org/abs/2512.07919",summary:"Quantum approaches to extracting properties of viscosity solutions for nonlinear problems with convex Hamiltonians."},

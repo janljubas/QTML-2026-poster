@@ -16,14 +16,14 @@ Serve the repository's `docs/` folder and open `/group/`. No framework, package 
 
 The generator uses only Node built-ins. It is a maintenance tool, not a runtime dependency.
 
-## Add the real portraits
+## Portraits and descriptions
 
 1. Place photographs under `docs/group/photos/`, preferably at least 800 × 1000 pixels.
 2. In the corresponding `people` entry in `content.cjs`, set `photo: "photos/nana-liu.jpg"` (or the actual filename) and an accurate `alt` description.
-3. For the unnamed members, replace `name: null` and `bio: null`; add only approved profile links.
+3. Add descriptions in each member’s `bio` field; add profile links when supplied.
 4. Run `npm run build:group`.
 
-Portrait frames use a 4:5 aspect ratio and `object-fit: cover`. Use a centered, generous crop. Keep `photo: null` until the image exists: the page then shows the intentional geometric placeholder, not a broken image. Internal IDs `phd-1` through `phd-5` identify the five unnamed slots; those numbers are not presented as names.
+Portrait frames use a 4:5 aspect ratio and `object-fit: cover`. The five supplied JPEGs are preserved unchanged. Adjust `photoX` / `photoY` (percentages) and `photoZoom` (at least 1) in the catalog to change the display framing. Keep Harry’s `photo: null` until his image exists. Internal IDs `phd-1` through `phd-5` now map to Xiajie Huang, Yewei Yuan, Nikita Guseynov, Jan Ljubas and Harry Lv, respectively.
 
 Nana’s card is the first people entry. Her biography, portrait and links use the same fields as the other members.
 
@@ -36,7 +36,7 @@ The generated list should stay sorted newest first in `content.cjs`. Search matc
 ## Editorial and design notes
 
 - The name comes from the user; earlier QIT wording is superseded.
-- The five student names, bios and all photographs remain intentionally unfilled.
+- All six names and five portraits have been supplied. Harry’s portrait and the student descriptions remain to be added.
 - Academic rank is phrased as “Principal investigator”; primary pages disagree on rank.
 - The 2024 continuous-variable learning article is PRR **6, 033280**.
 - Two research-group sites informed structure: Harvard's Lukin Group and MIT's Quantum Photonics & AI group. No assets or branding were copied. Public provenance is in `sources.html`.
