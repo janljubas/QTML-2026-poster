@@ -8,6 +8,7 @@
 \renewcommand\familydefault{\sfdefault}
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
+\usepackage{fixcmex}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage{qrcode}
 \usepackage[hidelinks]{hyperref}
@@ -61,10 +62,10 @@
 
 % Pixel portal = reversible decoder. No measurement takes place here.
 \draw[mint,line width=3.2pt] (331,255)--(331,248)--(453,248)--(453,255)--(461,255)--(461,325)--(453,325)--(453,333)--(331,333)--(331,325)--(323,325)--(323,255)--cycle;
-\node[align=center,font=\sz{34},text=mint] at (392,290) {$\ket{y}_{E}\ket{B^{T}y}_{S}$\\[2mm]$\downarrow$\\[2mm]$\ket{0}_{E}\ket{B^{T}y}_{S}$};
+\node[align=center,font=\sz{34},text=mint] at (392,290) {$\sum_{e} w_e\ket{e}_{E}\ket{B^{T}e}_{S}$\\[2mm]$\downarrow$\\[2mm]$\ket{0}_{E} \sum_{e} w_e\ket{B^{T}e}_{S}$};
 \node[anchor=north west,text=muted,font=\sz{25},align=left] at (325,344) {Erase the error register\\[3mm]with a coherent decoder.};
 \draw[-{Stealth[length=6mm,width=5mm]},line width=2.4pt,color=muted] (489,291)--(546,291);
-\node[text=muted,font=\sz{23}] at (517,275) {QFT};
+\node[text=muted,font=\sz{30}] at (517,275) {QFT};
 
 % A schematic distribution, not sampled or simulated data.
 \foreach \xx/\hh in {604/7,624/11,644/17,664/28,684/44,704/61,724/77,744/89}{
@@ -79,8 +80,8 @@
 \draw[line,line width=1.5pt] (55,438)--(786,438);
 \node[anchor=north west,text=muted,font=\sz{25}] at (55,460) {A TUTORIAL BY JAN LJUBAS AND TIM BYRNES};
 \node[anchor=north west,font=\sz{139}\bfseries] at (52,483) {Quantum};
-\node[anchor=north west,font=\sz{139}\bfseries] at (52,536) {Decoding};
-\node[anchor=north west,font=\sz{139}\bfseries,text=mint] at (52,589) {Algorithms};
+\node[anchor=north west,font=\sz{139}\bfseries,text=mint] at (52,536) {Decoding};
+\node[anchor=north west,font=\sz{139}\bfseries] at (52,589) {Algorithms};
 \node[anchor=north west,font=\sz{36}] at (57,657) {Quantum Speedups in Optimization};
 
 % White surround preserves the QR's quiet zone and strong contrast.
@@ -89,7 +90,7 @@
 \node[anchor=north,text=mint,font=\sz{30}\bfseries] at (698,698) {ENTER THE WORLD};
 \node[anchor=north,text=muted,font=\sz{23}] at (698,714) {Paper \textbullet\ ideas \textbullet\ playable links};
 \node[anchor=north,text=muted,font=\sz{18}] at (698,731) {janljubas.github.io/QTML-2026-poster/};
-\node[anchor=north west,text=muted,align=left,font=\sz{23}] at (57,691) {University of Copenhagen \textbullet\ NYU Shanghai\\[3mm]New York University \textbullet\ NYU Abu Dhabi};
+\node[anchor=north west,text=muted,align=left,font=\sz{23}] at (57,691) {ShanghaiUniversity \textbullet\ NYU Shanghai\\[3mm]New York University \textbullet\ NYU Abu Dhabi};
 
 % FIGURE 2: quantitative asymptotic OPI performance, not experimental data.
 \fill[paper] (55,756) rectangle (786,1054);
