@@ -1,5 +1,5 @@
-% Compile with pdfLaTeX. The page and all figures are vector graphics.
-% A0 portrait: chosen by the presenter; conference specification not verified.
+% Compile twice with pdfLaTeX. A0 portrait; all graphics are vectors.
+% Structural revision inspired by Jan Ljubas's Quantum Days 2026 slides 4--8.
 \documentclass{article}
 \usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}
 \usepackage[T1]{fontenc}
@@ -13,14 +13,17 @@
 \usepackage{qrcode}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Quantum Decoding Algorithms: Quantum Speedups in Optimization},pdfauthor={Jan Ljubas and Tim Byrnes}}
-\definecolor{ink}{HTML}{101B36}
+\definecolor{ink}{HTML}{193453}
 \definecolor{mint}{HTML}{5CF2C2}
 \definecolor{coral}{HTML}{FF795B}
-\definecolor{paper}{HTML}{F7F9FC}
-\definecolor{muted}{HTML}{B7C3D8}
-\definecolor{line}{HTML}{33415E}
-\definecolor{teal}{HTML}{087F67}
-\definecolor{slate}{HTML}{4B5C76}
+\definecolor{paper}{HTML}{1D2C48}
+\definecolor{chalk}{HTML}{F7F9FC}
+\definecolor{muted}{HTML}{C9D4E5}
+\definecolor{edge}{HTML}{455875}
+\definecolor{line}{HTML}{C8D6E3}
+\definecolor{teal}{HTML}{006F79}
+\definecolor{slate}{HTML}{43576C}
+\definecolor{rust}{HTML}{B9432C}
 \newcommand{\sz}[1]{\fontsize{#1}{#1}\selectfont}
 \newcommand{\ket}[1]{\left|#1\right\rangle}
 \pagestyle{empty}
@@ -28,108 +31,134 @@
 \null
 \begin{tikzpicture}[remember picture,overlay]
 \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
- every node/.style={inner sep=0pt,outer sep=0pt,text=paper,font=\sffamily}]
-\fill[ink] (0,0) rectangle (841,1189);
+ every node/.style={inner sep=0pt,outer sep=0pt,text=chalk,font=\sffamily},
+ flow/.style={-{Stealth[length=5mm,width=4mm]},line width=2pt,muted},
+ decodeflow/.style={flow,mint},
+ frame/.style={draw=ink!40,line width=1.4pt,rounded corners=2mm,fill=white}]
+\fill[paper] (0,0) rectangle (841,1189);
 
-% A discrete path around the page connects the print to the game world.
-\draw[line,line width=1.1pt] (810,40)--(810,182)--(792,182)--(792,402)--(810,402)--(810,716);
-\draw[line,line width=1.1pt] (29,190)--(29,428)--(45,428)--(45,707)--(29,707)--(29,1095);
+% Discrete paths retain the visual connection to the companion game.
+\draw[edge,line width=1.1pt] (810,40)--(810,182)--(799,182)--(799,443)--(810,443)--(810,719);
+\draw[edge,line width=1.1pt] (29,208)--(29,442)--(41,442)--(41,718)--(29,718)--(29,1120);
 \fill[mint] (806,36) rectangle (814,44);
-\fill[coral] (25,186) rectangle (33,194);
-\fill[mint] (788,398) rectangle (796,406);
-
+\fill[coral] (25,204) rectangle (33,212);
+\fill[mint] (795,439) rectangle (803,447);
 \node[anchor=north west,text=mint,font=\sz{29}\bfseries] at (55,42) {QTML 2026};
 \node[anchor=north east,text=muted,font=\sz{25}] at (786,43) {STELLENBOSCH \quad 6--11 DECEMBER};
-\draw[line,line width=1.5pt] (55,64)--(786,64);
+\draw[edge,line width=1.5pt] (55,64)--(786,64);
 
-\node[anchor=north west,align=left,font=\sz{87}\bfseries] at (55,91) {A shortcut through\\[6mm]classical codes.};
-\node[anchor=north west,text=muted,font=\sz{32}] at (57,174) {Quantum optimization, viewed from the other side.};
+% Keep the presenter's revised single-line headline, centred on the figure.
+\node[anchor=north,align=center,font=\sz{100}\bfseries] at (420.5,88) {Quantum speedups in optimization};
+\node[anchor=north,text=muted,font=\sz{31}] at (420.5,124) {Goal: prepare a quantum state that favours high-quality solutions.};
 
-% FIGURE 1: a conceptual, explicitly labelled state-preparation pipeline.
-\node[anchor=north west,text=mint,font=\sz{28}\bfseries] at (55,226) {PREPARE};
-\node[anchor=north west,text=mint,font=\sz{28}\bfseries] at (325,226) {DECODE};
-\node[anchor=north west,text=mint,font=\sz{28}\bfseries] at (602,226) {INTERFERE};
+% FIGURE 1: symmetric general flow and a narrower, centred DQI expansion.
+% All seven boxes are 152 x 72 mm. Both rows centre on x=420.5 mm.
+% Shared accents keep the title and generic decoder blocks linked;
+% DQI-specific annotations and states use a separate colour.
+\colorlet{decoderaccent}{coral}
+\colorlet{dqiaccent}{mint}
+% The inverse-QFT convention includes forward-Fourier phases in a_e.
+\node[anchor=north,text=decoderaccent,font=\sz{52}\bfseries] at (420.5,190) {GENERAL QDA PIPELINE};
+\draw[frame,draw=decoderaccent,fill=paper] (55,234) rectangle (207,306);
+\draw[frame,draw=decoderaccent,fill=decoderaccent!13!paper] (248,234) rectangle (400,306);
+\draw[frame,draw=decoderaccent,fill=decoderaccent!13!paper,line width=2.2pt] (441,234) rectangle (593,306);
+\draw[frame,draw=decoderaccent,fill=paper] (634,234) rectangle (786,306);
+\node[align=center,text=decoderaccent,font=\sz{46}] at (131,257) {Optimization\\[2mm]problem};
+\node[align=center,text=dqiaccent,font=\sz{22}] at (131,290) {Optimal Polynomial\\[1.5mm]Intersection};
+\node[align=center,text=decoderaccent,font=\sz{46}\bfseries] at (324,270) {Associated\\[3mm]decoding problem};
+\node[align=center,text=decoderaccent,font=\sz{46}\bfseries] at (517,270) {Coherent\\[3mm]decoding};
+\node[align=center,text=decoderaccent,font=\sz{46}] at (710,270) {High-quality\\[2mm]candidate\\[2mm]solution};
+\draw[flow] (213,270)--(242,270);
+\draw[flow,decoderaccent] (406,270)--(435,270);
+\draw[flow] (599,270)--(628,270);
+\node[text=chalk, text=dqiaccent,font=\sz{26}] at (613.5,254) {$\mathrm{QFT}^{-1}$};
+\node[text=muted,align=center,font=\sz{20}] at (613.5,289) {+\\[1mm]MEASURE};
 
-% Coherently labelled error/syndrome pairs.
-\foreach \yy/\aa/\bb in {270/001/101,291/010/110,312/100/011}{
-  \node[anchor=west,font=\sz{31}] at (61,\yy) {$\ket{\aa}_{E}\ket{\bb}_{S}$};
-}
-\draw[muted,line width=1.5pt] (55,259)--(51,259)--(51,325)--(55,325);
-\draw[muted,line width=1.5pt] (216,259)--(220,259)--(220,325)--(216,325);
-\node[anchor=north west,text=muted,font=\sz{25},align=left] at (55,344) {Weighted errors;\\[3mm]compute their syndromes.};
+% Symmetric zoom from both middle blocks, with an unobstructed heading.
+\draw[muted!60!paper,line width=1.8pt] (248,311)--(134.5,350);
+\draw[muted!60!paper,line width=1.8pt] (593,311)--(706.5,350);
+\node[text=dqiaccent,font=\sz{40}\bfseries] at (420.5,333) {DQI-specific};
+\draw[frame,draw=dqiaccent,fill=dqiaccent!8!paper] (134.5,355) rectangle (286.5,427);
+\draw[frame,draw=dqiaccent,fill=dqiaccent!8!paper] (344.5,355) rectangle (496.5,427);
+\draw[frame,draw=dqiaccent,fill=dqiaccent!8!paper] (554.5,355) rectangle (706.5,427);
+\node[align=center,text=dqiaccent,font=\sz{36}] at (210.5,374) {Superposition of\\[2mm]errors};
+\node[align=center,text=dqiaccent,font=\sz{36}] at (420.5,374) {Superposition of\\[2mm]errors and syndromes};
+\node[align=center,text=dqiaccent,font=\sz{36}] at (630.5,374) {Superposition of\\[2mm]syndromes};
+\node[font=\sz{25},text=dqiaccent] at (210.5,409) {$\displaystyle\sum_{\mathrm{wt}(e)\leq\ell} a_e\ket{e}\ket{0}$};
+\node[font=\sz{25},text=dqiaccent] at (420.5,409) {$\displaystyle\sum_{\mathrm{wt}(e)\leq\ell} a_e\ket{e}\ket{He}$};
+\node[font=\sz{25},text=dqiaccent] at (630.5,409) {$\displaystyle\ket{0}\sum_{\mathrm{wt}(e)\leq\ell} a_e\ket{He}$};
+\draw[flow,dqiaccent] (292.5,398)--(338.5,398);
+\draw[flow,dqiaccent] (502.5,398)--(548.5,398);
+\node[text=dqiaccent,font=\sz{22}] at (525.5,387) {UNCOMPUTE};
+\node[text=muted,font=\sz{21}] at (420.5,443) {$H$: check matrix; $\ell$: correctable radius.};
+% Title and QR remain at the physical centre; preserve the stepped title.
+\draw[edge,line width=1.5pt] (55,460)--(786,460);
+\node[anchor=north west,text=muted,font=\sz{25}] at (55,480) {A TUTORIAL BY \textcolor{coral}{JAN LJUBAS} AND \textcolor{mint}{TIM BYRNES}};
+\node[anchor=north west,font=\sz{139}\bfseries, text=white] at (160,510) {Quantum};
+\node[anchor=north west,font=\sz{139}\bfseries,text=decoderaccent] at (200,563) {Decoding};
+\node[anchor=north west,font=\sz{139}\bfseries, text=white] at (240,616) {Algorithms};
+%\node[anchor=north west,font=\sz{36}] at (57,681) {Quantum Speedups in Optimization};
+\fill[white] (610,480) rectangle (786,661);
+\node[anchor=north west,text=ink] at (626,500) {\qrcode[height=144mm,level=M]{https://janljubas.github.io/QTML-2026-poster/}};
+\node[anchor=north,text=mint,font=\sz{30}\bfseries] at (698,673) {ENTER THE WORLD};
+\node[anchor=north,text=muted,align=center,font=\sz{22}] at (698,689) {Play a game! \textbullet\ Original paper\\[2mm]Technical details};
+\node[anchor=north,text=muted,font=\sz{18}] at (698,716) {janljubas.github.io/QTML-2026-poster/};
+\node[anchor=north west,text=muted,align=left,font=\sz{22}] at (57,695) {\textcolor{coral}{Shanghai Jiao Tong University} \textbullet\ University of Copenhagen \textbullet\ NYU Shanghai\\[3mm]\textcolor{mint}{New York University} \textbullet\ NYU Abu Dhabi};
 
-\draw[-{Stealth[length=6mm,width=5mm]},line width=2.4pt,color=muted] (237,291)--(283,291);
+% FIGURE 2 + TAKEAWAYS: user-edited panel, preserved except the subtitle.
+\begin{scope}[every node/.append style={text=ink}]
+\fill[white] (55,758) rectangle (786,1149);
+\node[anchor=north west,font=\sz{50}\bfseries] at (85,779) {Where could DQI provide an advantage?};
+\draw[line,line width=1.2pt] (489,838)--(489,1125);
 
-% Pixel portal = reversible decoder. No measurement takes place here.
-\draw[mint,line width=3.2pt] (331,255)--(331,248)--(453,248)--(453,255)--(461,255)--(461,325)--(453,325)--(453,333)--(331,333)--(331,325)--(323,325)--(323,255)--cycle;
-\node[align=center,font=\sz{34},text=mint] at (392,290) {$\sum_{e} w_e\ket{e}_{E}\ket{B^{T}e}_{S}$\\[2mm]$\downarrow$\\[2mm]$\ket{0}_{E} \sum_{e} w_e\ket{B^{T}e}_{S}$};
-\node[anchor=north west,text=muted,font=\sz{25},align=left] at (325,344) {Erase the error register\\[3mm]with a coherent decoder.};
-\draw[-{Stealth[length=6mm,width=5mm]},line width=2.4pt,color=muted] (489,291)--(546,291);
-\node[text=muted,font=\sz{30}] at (517,275) {QFT};
-
-% A schematic distribution, not sampled or simulated data.
-\foreach \xx/\hh in {604/7,624/11,644/17,664/28,684/44,704/61,724/77,744/89}{
-  \fill[mint] (\xx,328) rectangle (\xx+12,328-\hh);
-}
-\draw[muted,line width=1.3pt] (598,332)--(763,332);
-\node[anchor=north west,text=muted,font=\sz{25},align=left] at (602,344) {Bias measurement toward\\[3mm]high-scoring solutions.};
-\node[anchor=north west,text=muted,font=\sz{21}] at (55,390) {Conceptual pipeline; weighted amplitudes suppressed. Bars are schematic.};
-\node[anchor=north east,text=mint,font=\sz{32}] at (786,395) {$\Pr(x)\propto |P(f(x))|^2$};
-
-% Title and QR form the physical centre of the poster.
-\draw[line,line width=1.5pt] (55,438)--(786,438);
-\node[anchor=north west,text=muted,font=\sz{25}] at (55,460) {A TUTORIAL BY JAN LJUBAS AND TIM BYRNES};
-\node[anchor=north west,font=\sz{139}\bfseries] at (52,483) {Quantum};
-\node[anchor=north west,font=\sz{139}\bfseries,text=mint] at (52,536) {Decoding};
-\node[anchor=north west,font=\sz{139}\bfseries] at (52,589) {Algorithms};
-\node[anchor=north west,font=\sz{36}] at (57,657) {Quantum Speedups in Optimization};
-
-% White surround preserves the QR's quiet zone and strong contrast.
-\fill[paper] (610,505) rectangle (786,681);
-\node[anchor=north west,text=ink] at (626,521) {\qrcode[height=144mm,level=M]{https://janljubas.github.io/QTML-2026-poster/}};
-\node[anchor=north,text=mint,font=\sz{30}\bfseries] at (698,698) {ENTER THE WORLD};
-\node[anchor=north,text=muted,font=\sz{23}] at (698,714) {Paper \textbullet\ ideas \textbullet\ playable links};
-\node[anchor=north,text=muted,font=\sz{18}] at (698,731) {janljubas.github.io/QTML-2026-poster/};
-\node[anchor=north west,text=muted,align=left,font=\sz{23}] at (57,691) {ShanghaiUniversity \textbullet\ NYU Shanghai\\[3mm]New York University \textbullet\ NYU Abu Dhabi};
-
-% FIGURE 2: quantitative asymptotic OPI performance, not experimental data.
-\fill[paper] (55,756) rectangle (786,1054);
-\node[anchor=north west,text=ink,font=\sz{37}\bfseries] at (76,778) {Structure changes what is reachable.};
-\node[anchor=north west,text=slate,font=\sz{25}] at (77,800) {Optimal Polynomial Intersection: fit a polynomial to finite-field target sets.};
-
-% Plot extent x=109..462, y=1004..840; horizontal rho=n/p in [0,1].
+% rho = n/p. Curves: DQI = 1/2 + sqrt(2 rho-rho^2)/2;
+% Prange = 1/2 + rho/2. Parameterize by angle to render the endpoint smoothly.
+% Highlight only the area BETWEEN the curves, not the area above 50%.
+\fill[mint!27!white]
+ plot[domain=0:90,samples=180,variable=\ang] ({110+340*(1-cos(\ang))},{1080-240*sin(\ang)})
+ -- (110,1080) -- cycle;
 \foreach \v/\lab in {0.5/50,0.75/75,1/100}{
- \pgfmathsetmacro{\py}{1004-(\v-0.5)*328}
- \draw[ink!13,line width=1pt] (109,\py)--(462,\py);
- \node[anchor=east,text=slate,font=\sz{22}] at (99,\py) {\lab\%};
+ \pgfmathsetmacro{\py}{1080-480*(\v-0.5)}
+ \draw[ink!12,line width=1pt] (110,\py)--(450,\py);
+ \node[anchor=east,text=slate,font=\sz{22}] at (101,\py) {\lab\%};
 }
-\draw[ink!40,line width=1.5pt] (109,840)--(109,1004)--(462,1004);
-\foreach \v in {0,0.5,1}{
- \pgfmathsetmacro{\px}{109+353*\v}
- \node[anchor=north,text=slate,font=\sz{22}] at (\px,1012) {\v};
+\draw[ink!40,line width=1.3pt] (110,840) rectangle (450,1080);
+\foreach \v/\lab in {0/0,0.1/0.1,0.292893/0.293,1/1}{
+ \pgfmathsetmacro{\px}{110+340*\v}
+ \draw[ink!50,line width=1.2pt] (\px,1080)--(\px,1084);
+ \node[anchor=north,text=slate,font=\sz{22}] at (\px,1090) {$\lab$};
 }
-\node[anchor=south west,text=slate,font=\sz{23}] at (109,834) {Expected fraction of constraints satisfied};
-\node[anchor=north,text=slate,font=\sz{23}] at (285,1030) {Variables / constraints, $n/p$};
-\draw[coral,line width=4pt] (109,1004)--(462,840);
-\draw[teal,line width=5pt] plot[domain=0:1,samples=180] ({109+353*\x},{1004-164*sqrt(2*\x-\x*\x)});
-\draw[ink!40,line width=1.3pt,dash pattern=on 3pt off 4pt] (144.3,1004)--(144.3,917.5);
-\fill[teal] (144.3,932.5149) circle[radius=2.7mm];
-\fill[coral] (144.3,987.6) circle[radius=2.7mm];
-\node[anchor=west,text=teal,font=\sz{26}\bfseries] at (271,861) {DQI};
-\node[anchor=west,text=slate,font=\sz{25}] at (315,933) {Prange baseline};
+\node[rotate=90,text=slate,font=\sz{23}] at (77,960) {Expected fraction satisfied};
+\node[anchor=north,text=slate,font=\sz{24}] at (280,1106) {$n/p$};
+\draw[ink!50,line width=2pt] (110,1080)--(450,840);
+\draw[teal,line width=5pt] plot[domain=0:90,samples=180,variable=\ang]
+ ({110+340*(1-cos(\ang))},{1080-240*sin(\ang)});
+\node[text=teal,font=\sz{38}\bfseries] at (178,900) {DQI};
+\node[text=slate,align=center,font=\sz{25}] at (379,920) {Classical\\[2mm]baseline};
+% Maximum vertical gap at rho = 1 - 1/sqrt(2).
+\pgfmathsetmacro{\gapx}{110+340*(1-1/sqrt(2))}
+\pgfmathsetmacro{\uppery}{1080-240/sqrt(2)}
+\pgfmathsetmacro{\lowery}{1080-240*(1-1/sqrt(2))}
+\draw[ink!35,densely dotted,line width=1pt] (\gapx,840)--(\gapx,1080);
+% Draw the gap arrow last so neither tip is hidden by a curve marker.
+\fill[teal] (\gapx,\uppery) circle[radius=2.1mm];
+\draw[{Triangle[length=8mm,width=6mm]}-{Triangle[length=8mm,width=6mm]},coral,line width=3.2pt]
+ (\gapx,\uppery)--(\gapx,\lowery);
+\node[anchor=west,align=left,text=coral,font=\sz{27}\bfseries] at (215,945) {superpolynomial\\[2mm]speedup};
+%\node[anchor=north west,text=slate,font=\sz{22}] at (110,1125) {\textcolor{teal}{\textbf{85.4\% DQI}} \quad 64.6\% classical baseline};
 
-\node[anchor=north west,text=teal,font=\sz{85}\bfseries] at (510,842) {71.8\%};
-\node[anchor=north west,text=ink,font=\sz{27}] at (514,881) {DQI with Reed--Solomon decoding};
-\node[anchor=north west,text=coral,font=\sz{65}\bfseries] at (512,907) {55\%};
-\node[anchor=north west,text=ink,font=\sz{27}] at (514,940) {Prange's classical baseline};
-\node[anchor=north west,text=slate,align=left,font=\sz{24}] at (514,968) {Balanced OPI: $|T_i|/p\simeq 1/2$, $n/p=0.1$.\\[3mm]Asymptotic theory, not hardware data.\\[3mm]Jordan et al., Nature (2025).};
+% Keep the existing two takeaways for a later content pass.
+\node[anchor=north west,font=\sz{39}\bfseries] at (515,840) {Takeaways};
+\fill[coral] (515,863) rectangle (549,865);
+\node[anchor=north west,text=decoderaccent,font=\sz{55}\bfseries] at (515,886) {The decoder is the lever.};
+\node[anchor=north west,align=left,font=\sz{29}] at (515,909) {Efficient decoding can unlock\\[3mm]efficient quantum optimization.};
+\node[anchor=north west,text=decoderaccent,align=left,font=\sz{55}\bfseries] at (515,980) {The advantage is\\[3mm]structure-dependent.};
+\node[anchor=north west,align=left,font=\sz{27}] at (515,1025) {Evidence for OPI speedups over\\[3mm]known classical methods; no blanket\\[3mm]optimization speedup.};
+\node[anchor=north west,text=slate,align=left,font=\sz{22}] at (515,1091) {Balanced OPI, large-field limit.\\[2mm]Classical baseline: Prange's algorithm.\\[2mm]Solution quality, not runtime.};
 
-\node[anchor=north west,text=mint,font=\sz{31}\bfseries] at (55,1080) {THE DECODER IS THE LEVER.};
-\node[anchor=north west,text=paper,font=\sz{27}] at (55,1101) {Efficient decoding can unlock efficient quantum optimization.};
-\node[anchor=north west,text=coral,font=\sz{29}\bfseries] at (55,1126) {THE ADVANTAGE IS STRUCTURE-DEPENDENT.};
-\node[anchor=north west,text=muted,font=\sz{25}] at (55,1145) {Evidence for OPI speedups over known classical methods; no blanket optimization speedup.};
-\node[anchor=south west,text=muted,font=\sz{18}] at (55,1174) {Review: arXiv:2605.00312 \quad DQI: doi:10.1038/s41586-025-09527-5};
-\node[anchor=south east,text=muted,font=\sz{18}] at (786,1174) {DRAFT v0.1 \textbullet\ A0 PORTRAIT};
+\end{scope}
+
+\node[anchor=south west,text=muted,font=\sz{18}] at (55,1174) {Review: arXiv:2605.00312 \quad DQI: Jordan et al., Nature (2025), doi:10.1038/s41586-025-09527-5};
 \end{scope}
 \end{tikzpicture}
 \end{document}

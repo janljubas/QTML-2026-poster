@@ -1,0 +1,69 @@
+% Compile with pdfLaTeX. The page and all figures are vector graphics.
+% A0 portrait: chosen by the presenter; conference specification not verified.
+\documentclass{article}
+\usepackage[paperwidth=755mm,paperheight=215mm,margin=0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{helvet}
+\renewcommand\familydefault{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{fixcmex}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{qrcode}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Archived Prepare / Decode / Interfere diagram},pdfauthor={Jan Ljubas and Tim Byrnes}}
+\definecolor{ink}{HTML}{101B36}
+\definecolor{mint}{HTML}{5CF2C2}
+\definecolor{coral}{HTML}{FF795B}
+\definecolor{paper}{HTML}{F7F9FC}
+\definecolor{muted}{HTML}{B7C3D8}
+\definecolor{line}{HTML}{33415E}
+\definecolor{teal}{HTML}{087F67}
+\definecolor{slate}{HTML}{4B5C76}
+\newcommand{\sz}[1]{\fontsize{#1}{#1}\selectfont}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\pagestyle{empty}
+
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={inner sep=0pt,outer sep=0pt,text=paper,font=\sffamily}]
+\fill[ink] (0,0) rectangle (755,215);
+\begin{scope}[shift={(-45,-216)}]
+% FIGURE 1: a conceptual, explicitly labelled state-preparation pipeline.
+\node[anchor=north west,text=mint,font=\sz{28}\bfseries] at (55,226) {PREPARE};
+\node[anchor=north west,text=mint,font=\sz{28}\bfseries] at (325,226) {DECODE};
+\node[anchor=north west,text=mint,font=\sz{28}\bfseries] at (602,226) {INTERFERE};
+
+% Coherently labelled error/syndrome pairs.
+\foreach \yy/\aa/\bb in {270/001/101,291/010/110,312/100/011}{
+  \node[anchor=west,font=\sz{31}] at (61,\yy) {$\ket{\aa}_{E}\ket{\bb}_{S}$};
+}
+\draw[muted,line width=1.5pt] (55,259)--(51,259)--(51,325)--(55,325);
+\draw[muted,line width=1.5pt] (216,259)--(220,259)--(220,325)--(216,325);
+\node[anchor=north west,text=muted,font=\sz{25},align=left] at (55,344) {Weighted errors;\\[3mm]compute their syndromes.};
+
+\draw[-{Stealth[length=6mm,width=5mm]},line width=2.4pt,color=muted] (237,291)--(283,291);
+
+% Pixel portal = reversible decoder. No measurement takes place here.
+\draw[mint,line width=3.2pt] (331,255)--(331,248)--(453,248)--(453,255)--(461,255)--(461,325)--(453,325)--(453,333)--(331,333)--(331,325)--(323,325)--(323,255)--cycle;
+\node[align=center,font=\sz{34},text=mint] at (392,290) {$\sum_{e} w_e\ket{e}_{E}\ket{B^{T}e}_{S}$\\[2mm]$\downarrow$\\[2mm]$\ket{0}_{E} \sum_{e} w_e\ket{B^{T}e}_{S}$};
+\node[anchor=north west,text=muted,font=\sz{25},align=left] at (325,344) {Erase the error register\\[3mm]with a coherent decoder.};
+\draw[-{Stealth[length=6mm,width=5mm]},line width=2.4pt,color=muted] (489,291)--(546,291);
+\node[text=muted,font=\sz{30}] at (517,275) {QFT};
+
+% A schematic distribution, not sampled or simulated data.
+\foreach \xx/\hh in {604/7,624/11,644/17,664/28,684/44,704/61,724/77,744/89}{
+  \fill[mint] (\xx,328) rectangle (\xx+12,328-\hh);
+}
+\draw[muted,line width=1.3pt] (598,332)--(763,332);
+\node[anchor=north west,text=muted,font=\sz{25},align=left] at (602,344) {Bias measurement toward\\[3mm]high-scoring solutions.};
+\node[anchor=north east,text=mint,font=\sz{40}] at (740,380) {$\Pr(x)\propto |P(f(x))|^2$};
+
+
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}
