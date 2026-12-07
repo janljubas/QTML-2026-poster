@@ -18,7 +18,7 @@ class Element {
   close(){this.open=false;}
 }
 const elements=new Map();
-const context2d={fillStyle:'',player:null,fillRect(x,y){if(this.fillStyle==='#ff795b')this.player={x:x+7,y:y+10};},clearRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},closePath(){},fill(){},fillText(){}};
+const context2d={save(){},restore(){},translate(){},scale(){},fillStyle:'',player:null,fillRect(x,y){if(this.fillStyle==='#ff795b')this.player={x:x+7,y:y+10};},clearRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},closePath(){},fill(){},fillText(){}};
 const document=new Element('document');
 document.activeElement=new Element('body');document.hidden=false;
 document.getElementById=id=>{if(!elements.has(id))elements.set(id,new Element(id));return elements.get(id);};
@@ -56,4 +56,14 @@ document.getElementById('motion-button').trigger('click');
 labels.find(b=>b.dataset.island==='hdqi').trigger('click');
 assert.equal(document.getElementById('island-dialog').open,true,'paused motion permits immediate navigation');
 assert.match(document.getElementById('dialog-category').textContent,/DQI EXTENSIONS/,'paused navigation selects requested destination');
-console.log('Passed: accessible destinations, modal lifecycle, paper link, keyboard movement, shore collision, route arrival, progress persistence, paused-motion navigation.');
+document.getElementById('close-dialog').trigger('click');
+window.innerWidth=390;window.trigger('resize');
+document.getElementById('start-button').trigger('click');
+document.getElementById('close-dialog').trigger('click');
+document.trigger('keydown',{target:body,key:'ArrowRight'});frames(200);document.trigger('keyup',{target:body,key:'ArrowRight'});
+assert.ok(context2d.player.x>365 && context2d.player.x<432,'phone shore matches smaller island, without blocking movement');
+document.getElementById('motion-button').trigger('click');
+document.getElementById('island-labels').children.find(b=>b.dataset.island==='dqi').trigger('click');frames(350);
+assert.equal(document.getElementById('island-dialog').open,true,'phone route reaches the smaller island');
+assert.match(document.getElementById('dialog-body').innerHTML,/decoding-example5.svg/,'Preliminaries includes Example 5');
+console.log('Passed: phone shore and route, Example 5,  accessible destinations, modal lifecycle, paper link, keyboard movement, shore collision, route arrival, progress persistence, paused-motion navigation.');

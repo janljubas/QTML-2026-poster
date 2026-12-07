@@ -32,6 +32,7 @@
   const desktopPositions = [[740,425],[790,145],[450,355],[1125,330],[440,660],[790,685],[1170,650]];
   const phonePositions = [[345,555],[460,95],[150,280],[530,370],[150,790],[330,1060],[535,880]];
   const radiusX = 115, radiusY = 55;
+  const islandScale = () => mobile ? 0.75 : 1;
   const px = (x,y,w,h,color) => {ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
   const line = (a,b,color,w=2) => {ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};
   const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
@@ -41,7 +42,7 @@
     return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy);
   }
   function isWalkable(x,y) {
-    if (islands.some(i => ((x-i.x)/(radiusX-6))**2 + ((y-i.y)/(radiusY-5))**2 <= 1)) return true;
+    if (islands.some(i => ((x-i.x)/((radiusX-6)*islandScale()))**2 + ((y-i.y)/((radiusY-5)*islandScale()))**2 <= 1)) return true;
     return islands.slice(1).some(i => segmentDistance({x,y},islands[0],i) < 17);
   }
   function nearestIsland() {
@@ -84,7 +85,7 @@
       const center=offsetX+i.x*scale;
       const halfLabel=i.id==='group'?102:(i.id==='opi'||i.id==='review'?95:87);
       i.button.style.left=`${mobile?Math.max(halfLabel,Math.min(rect.width-halfLabel,center)):center}px`;
-      i.button.style.top=`${offsetY+(i.y+70)*scale}px`;
+      i.button.style.top=`${offsetY+(i.y+(mobile?55:70))*scale}px`;
     });
     updateNearby();draw(0);
   }
@@ -124,7 +125,7 @@
   }
   function updateNearby() {
     const nearest=nearestIsland();
-    const near = ((player.x-nearest.x)/radiusX)**2+((player.y-nearest.y)/radiusY)**2<1.25 ? nearest:null;
+    const near = ((player.x-nearest.x)/(radiusX*islandScale()))**2+((player.y-nearest.y)/(radiusY*islandScale()))**2<1.25 ? nearest:null;
     if(near?.id!==currentIsland?.id){
       currentIsland=near;
       interaction.hidden=!near;
@@ -239,7 +240,12 @@
       const root=islands[0],d=dist(root,i),count=Math.floor(d/17);
       for(let j=0;j<=count;j++){const f=j/count,x=root.x+(i.x-root.x)*f,y=root.y+(i.y-root.y)*f;px(x-9,y-4,18,8,'#577a7d');px(x-8,y-5,16,5,'#99aaa0');}
     });
-    [...islands].sort((a,b)=>a.y-b.y).forEach(i=>{terrain(i,t);landmark(i,t);});
+    [...islands].sort((a,b)=>a.y-b.y).forEach(i=>{
+      ctx.save();
+      ctx.translate(i.x,i.y);ctx.scale(islandScale(),islandScale());ctx.translate(-i.x,-i.y);
+      terrain(i,t);landmark(i,t);
+      ctx.restore();
+    });
     if(path.length&&destination){const dest=islands.find(i=>i.id===destination);ctx.globalAlpha=.5;px(dest.x-3,dest.y+20,6,6,'#f8e9bb');ctx.globalAlpha=1;}
     drawPlayer(t);
     // Quiet compass rose, deliberately secondary to the labels.
