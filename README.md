@@ -4,7 +4,7 @@ A poster and playable companion to *Quantum Decoding Algorithms: Quantum Speedup
 
 - [Main website](docs/index.html)
 - [Reading guide](docs/reading.html)
-- [The Quantum Quintet — group website](docs/group/index.html)
+- [The Quantum Quintet — group website](https://quantumquintet.github.io/)
 - [Poster PDF](poster/qtml-poster.pdf)
 
 ## Run locally
@@ -27,7 +27,9 @@ npm run build:reading
 
 The world and movement are in `docs/game.js`; its appearance is in `docs/style.css`.
 
-For the group website, edit people and papers in `docs/group/content.cjs`, page layouts in `scripts/build-group.cjs`, and styles in `docs/group/group.css`. Rebuild its pages with `npm run build:group`.
+The group website now has its own [repository](https://github.com/quantumquintet/quantumquintet.github.io). Make future group-site changes there; its README covers editing and publishing.
+
+This repository keeps a copy under `docs/group/` so older links still work. `npm run build:group` rebuilds that copy, and `npm run export:group` exports a snapshot to `build/quantumquintet.github.io/`. These copies do not automatically sync with the standalone site.
 
 Run `npm run check` and `npm run test:game` to check links, scripts and game behavior.
 

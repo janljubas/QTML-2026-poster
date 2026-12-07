@@ -1,50 +1,40 @@
 # The Quantum Quintet group at SJTU
 
-An editable group-site draft with five pages: Home, Research, People, Publications, and Sources. The people page has space for Nana and five PhD researchers in a single grid.
+The group's website is live at [quantumquintet.github.io](https://quantumquintet.github.io/), with its own [repository](https://github.com/quantumquintet/quantumquintet.github.io). Make future group-site edits there.
+
+This folder keeps the four-page version included with the conference companion so older links continue to work. It uses static HTML, local assets and a small amount of JavaScript for navigation and publication filters. The instructions below apply to this copy; the standalone repository has its own README.
 
 ## View
 
-Serve the repository's `docs/` folder and open `/group/`. No framework, package installation, network assets or build step is required to view the generated site. Paths also work under the GitHub Pages project prefix.
+Serve the repository's `docs/` folder and open `/group/`. No package installation is needed. The relative paths work under a GitHub Pages project prefix or when the group folder is served at a standalone site's root.
 
 ## Edit and regenerate
 
-- **People and papers:** edit `docs/group/content.cjs`.
-- **Page structure and editorial copy:** edit `scripts/build-group.cjs`.
-- **Visual design:** edit `docs/group/group.css`.
-- **Search, filters and mobile menu:** edit `docs/group/group.js`.
-- Run `npm run build:group` from the repository root after changing content or page templates. It regenerates the five HTML pages. Direct edits to those HTML files will be overwritten.
+- People and papers: `docs/group/content.cjs`.
+- Page layout and copy: `scripts/build-group.cjs`.
+- Styles: `docs/group/group.css`.
+- Search, filters and mobile navigation: `docs/group/group.js`.
 
-The generator uses only Node built-ins. It is a maintenance tool, not a runtime dependency.
+Run `npm run build:group` after changing the catalog or page layouts. It regenerates all four HTML pages, so direct changes to those pages will be overwritten. The generator uses only Node built-ins.
 
-## Portraits and descriptions
+## People
 
-1. Place photographs under `docs/group/photos/`, preferably at least 800 × 1000 pixels.
-2. In the corresponding `people` entry in `content.cjs`, set `photo: "photos/nana-liu.jpg"` (or the actual filename) and an accurate `alt` description.
-3. Add descriptions in each member’s `bio` field; add profile links when supplied.
-4. Run `npm run build:group`.
+The six members appear together in one grid, with Nana first. All six portraits are supplied as JPEGs in `photos/`. Their files are unchanged; `photoX`, `photoY` and `photoZoom` control CSS framing in a 4:5 frame.
 
-Portrait frames use a 4:5 aspect ratio and `object-fit: cover`. The five supplied JPEGs are preserved unchanged. Adjust `photoX` / `photoY` (percentages) and `photoZoom` (at least 1) in the catalog to change the display framing. Keep Harry’s `photo: null` until his image exists. Internal IDs `phd-1` through `phd-5` now map to Xiajie Huang, Yewei Yuan, Nikita Guseynov, Jan Ljubas and Harry Lv, respectively.
-
-Nana’s card is the first people entry. Her biography, portrait and links use the same fields as the other members.
+Edit each person's `bio` and `links` fields to add their description or profile links. Empty fields are simply omitted from the page.
 
 ## Publications
 
-Eight selected papers are included, linked to verified arXiv records. Fields are title, authors, publication year, topics, venue, URL and a short original summary. Categories are `algorithms`, `learning`, and `continuous`; multiple categories are supported.
+The catalog stores title, authors, year, topic tags, venue and URL, with an optional short summary. The generator sorts entries newest first and derives publication counts and year filters from the catalog. Topic tags include `algorithms`, `learning`, `continuous` and `foundations`.
 
-The generated list should stay sorted newest first in `content.cjs`. Search matches title, author, venue and summary, with accent-insensitive matching (for example, `Schrodingerisation` matches `Schrödingerisation`). Topic, year and keyword filters combine. Filter state is reflected in the URL for shareable views. All papers remain readable without JavaScript.
-
-## Editorial and design notes
-
-- The name comes from the user; earlier QIT wording is superseded.
-- All six names and five portraits have been supplied. Harry’s portrait and the student descriptions remain to be added.
-- Academic rank is phrased as “Principal investigator”; primary pages disagree on rank.
-- The 2024 continuous-variable learning article is PRR **6, 033280**.
-- Two research-group sites informed structure: Harvard's Lukin Group and MIT's Quantum Photonics & AI group. No assets or branding were copied. Public provenance is in `sources.html`.
-- The five-part Quintet mark is original and provisional. It is not an official university mark.
-- No invented events, openings, achievements, staff identities or contact addresses.
-- Public release and final content approval are not part of this draft revision.
+Search matches title, author, venue and summary, with accent-insensitive matching. Topic, year and keyword filters combine and their state is reflected in the URL. All papers remain readable without JavaScript. Keep one entry per work when a preprint later receives journal publication details.
 
 ## Verification
 
-Run `npm run check` to check scripts and local links. After changing the layout, preview it on both a wide screen and a phone-sized window.
+Run `npm run check` for script and local-link checks. Review changed layouts on a wide screen and at phone width.
 
+## Standalone GitHub Pages site
+
+The standalone site publishes from the `main` branch and `/docs` folder of its own repository. The conference companion keeps its current address.
+
+`npm run export:group` creates a migration snapshot in `build/quantumquintet.github.io/`. It is not a sync command: do not overwrite newer changes in the standalone repository with this copy.

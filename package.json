@@ -8,6 +8,7 @@
     "check": "node scripts/check.mjs",
     "build:reading": "node scripts/build-reading.cjs",
     "build:group": "node scripts/build-group.cjs",
+    "export:group": "node scripts/export-group.cjs",
     "test:game": "node scripts/test-game.cjs"
   }
 }

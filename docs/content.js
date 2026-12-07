@@ -44,8 +44,8 @@ const FIELD_NOTES = [
     id:'group',label:'The Quantum Quintet group at SJTU',labelLines:['The Quantum Quintet','group at SJTU'],subtitle:'Nana Liu’s group',category:'PEOPLE · THE QUANTUM QUINTET',color:'#5cf2c2',
     title:'Ideas grow<br>through conversation.',
     lead:'Meet the research context beyond this poster.',
-    body:`<p>Meet <strong>The Quantum Quintet group at SJTU</strong>, Nana Liu’s research group at Shanghai Jiao Tong University.</p><p>The group website introduces its research themes, people, publications, and ways to get in touch, with links to verified public information. Its content and design are an editable starting point for the group.</p><div class="callout">The group website is an <strong>unofficial draft template</strong>, not an institutional publication.</div><p>For the authorship and affiliations of this review, consult the paper itself.</p>`,
-    links:[{label:'Visit the research-group website draft',url:'https://janljubas.github.io/QTML-2026-poster/group/'}],source:'Group identity supplied by Jan Ljubas. Further sources are recorded on the group page.'
+    body:`<p>Meet <strong>The Quantum Quintet group at SJTU</strong>, Nana Liu’s research group at Shanghai Jiao Tong University.</p><p>We study quantum algorithms, scientific computing, quantum learning and continuous-variable systems. Visit the group website to meet the researchers, browse their papers and find ways to get in touch.</p>`,
+    links:[{label:'Visit the Quantum Quintet website',url:'https://quantumquintet.github.io/'}],source:'The Quantum Quintet group at Shanghai Jiao Tong University.'
   },
   {
     id:'unitary',label:'UnitaryLab',subtitle:'Scientific computing',category:'BEYOND THE POSTER · UNITARYLAB',color:'#f4c76c',

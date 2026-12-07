@@ -1,6 +1,6 @@
 # Portrait photographs
 
-The group supplied these five original JPEGs:
+The group supplied these six original JPEGs:
 
 | Researcher | File |
 | --- | --- |
@@ -9,9 +9,8 @@ The group supplied these five original JPEGs:
 | Yewei Yuan | yewei-yuan.jpg |
 | Nikita Guseynov | nikita-guseynov.jpg |
 | Jan Ljubas | jan-ljubas.jpg |
+| Harry Lv | harry-lv.jpg |
 
-Harry Lv has a named placeholder until his portrait is available. Add his image here and set the corresponding photo and alt fields in docs/group/content.cjs.
+The image files are preserved unchanged. CSS displays them in 4:5 frames; `photoX`, `photoY` and `photoZoom` in `docs/group/content.cjs` control framing. Browsers respect the original orientation metadata.
 
-Photographs are unchanged copies of the supplied files. CSS displays them in 4:5 frames; photoX, photoY and photoZoom in the catalog control framing without editing the images. Browsers respect the original orientation metadata. After changing catalog fields, run npm run build:group.
-
-Add researcher descriptions in each bio field when ready.
+After changing the catalog, run `npm run build:group`. Researcher descriptions can be edited in each member's `bio` field.

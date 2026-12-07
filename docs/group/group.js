@@ -53,7 +53,7 @@
       if (visible) count += 1;
     });
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === topic)));
-    status.textContent = `${count} of ${papers.length} selected publications · newest first`;
+    status.textContent = `${count} of ${papers.length} publications · newest first`;
     empty.hidden = count !== 0;
     const url = new URL(window.location.href);
     ['topic','q','year'].forEach((key) => url.searchParams.delete(key));
