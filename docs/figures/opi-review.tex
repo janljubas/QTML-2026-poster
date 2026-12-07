@@ -1,0 +1,65 @@
+% Editable companion-site illustration. Compile with pdfLaTeX, then convert
+% the PDF to SVG with pdftocairo -svg. All coordinates are from review Example 2.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\renewcommand\familydefault{\sfdefault}
+\definecolor{ink}{HTML}{193453}
+\definecolor{redcurve}{HTML}{CF513C}
+\definecolor{bluecurve}{HTML}{2464B4}
+\definecolor{targetfill}{HTML}{FFE79A}
+\definecolor{targetedge}{HTML}{D3AC45}
+\begin{document}
+\begin{tikzpicture}[x=.9cm,y=.84cm,
+  every node/.style={font=\sffamily\fontsize{11}{13}\selectfont,text=ink},
+  guide/.style={line width=.65pt,dash pattern=on 2.8pt off 2.2pt},
+  target/.style={fill=targetfill,draw=targetedge,line width=.45pt,rounded corners=1pt}]
+  % White both inside the axes and around the complete graphic.
+  \fill[white] (-.63,-1.8) rectangle (6.42,7.0);
+  \foreach \yy in {0,...,6}{
+    \draw[ink!11,line width=.35pt] (.65,\yy)--(6.35,\yy);
+    \node[anchor=east] at (.48,\yy) {\yy};
+  }
+  \foreach \xx in {1,...,6}{
+    \draw[ink!8,line width=.35pt] (\xx,-.35)--(\xx,6.35);
+    \node[anchor=north] at (\xx,-.48) {\xx};
+  }
+  \draw[ink!45,line width=.6pt] (.65,-.35) rectangle (6.35,6.35);
+  \node at (3.5,-1.55) {$y_i\in\mathbb{F}_7^*$};
+  \node[rotate=90] at (-.38,3) {$Q(y_i)\in\mathbb{F}_7$};
+
+  % The exact six target sets: {0,1}, {3,6}, {2,5}, {3,6}, {4,5}, {1,5}.
+  % Adjacent allowed field values share one yellow box, as in the review.
+  \foreach \xx/\lo/\hi in {1/0/1,2/3/3,2/6/6,3/2/2,3/5/5,4/3/3,4/6/6,5/4/5,6/1/1,6/5/5}{
+    \draw[target] ({\xx-.16},{\lo-.24}) rectangle ({\xx+.16},{\hi+.24});
+  }
+
+  % Smooth dashed visual guides through the discrete modular evaluations.
+  % These are shape-preserving piecewise Bezier curves, NOT the real-valued
+  % degree-two polynomials or extra finite-field values between sample points.
+  \draw[guide,redcurve]
+    (1,0)--(2,0)
+    .. controls (2.333,0) and (2.667,3.467) .. (3,4)
+    .. controls (3.333,4.533) and (3.667,5) .. (4,5)
+    .. controls (4.333,5) and (4.667,3) .. (5,3)
+    .. controls (5.333,3) and (5.667,4.333) .. (6,5);
+  \draw[guide,bluecurve]
+    (1,4) .. controls (1.333,3.667) and (1.667,3) .. (2,3)
+    .. controls (2.333,3) and (2.667,5) .. (3,5)
+    .. controls (3.333,5) and (3.667,3) .. (4,3)
+    .. controls (4.333,3) and (4.667,4) .. (5,4)
+    .. controls (5.333,4) and (5.667,2) .. (6,1);
+
+  % Markers stay much more prominent than the thin dashed guides.
+  \foreach \xx/\yy in {1/0,2/0,3/4,4/5,5/3,6/5}{\fill[redcurve] (\xx,\yy) circle[radius=2.6pt];}
+  \foreach \xx/\yy in {1/4,2/3,3/5,4/3,5/4,6/1}{\fill[bluecurve] (\xx,\yy) circle[radius=2.6pt];}
+
+  \draw[guide,redcurve] (.85,6.78)--(1.4,6.78);
+  \fill[redcurve] (1.12,6.78) circle[radius=2.6pt];
+  \node[anchor=west,text=redcurve] at (1.55,6.78) {$Q$: 2 of 6};
+  \draw[guide,bluecurve] (3.85,6.78)--(4.4,6.78);
+  \fill[bluecurve] (4.12,6.78) circle[radius=2.6pt];
+  \node[anchor=west,text=bluecurve] at (4.55,6.78) {$Q^*$: 5 of 6};
+\end{tikzpicture}
+\end{document}
