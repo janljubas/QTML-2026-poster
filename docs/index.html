@@ -25,6 +25,7 @@
       <p>A small world of big quantum ideas.<br>Pick an island. Follow your curiosity.</p>
       <button class="start-button" id="start-button">Enter the portal <span aria-hidden="true">✦</span></button>
     </section>
+    <p class="map-hint" id="map-hint">Swipe to scroll. Tap any island to explore.</p>
     <div class="map-container" id="map-container">
       <canvas id="world" aria-label="Pixel-art archipelago. Use the island buttons or reading mode to access all content."></canvas>
       <div class="island-labels" id="island-labels" aria-label="Choose a research island"></div>
@@ -37,7 +38,7 @@
     <p class="sr-only" id="announcement" aria-live="polite"></p>
   </main>
   <dialog class="island-dialog" id="island-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow" id="dialog-category"></span><button class="close-button" id="close-dialog" aria-label="Close island notes">×</button></div><div class="dialog-body" id="dialog-body"></div><footer class="dialog-footer"><span id="dialog-location"></span><button class="outline-button" id="return-button">Return to the islands</button></footer></dialog>
-  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title"><button class="close-button" id="close-help" aria-label="Close instructions">×</button><p class="eyebrow">WELCOME, EXPLORER</p><h2 id="help-title">Seven islands.<br>One new perspective.</h2><p>Walk the stepping-stone paths with <strong>WASD or arrow keys</strong>. Near a landmark, press <strong>E or Enter</strong> to read its field notes.</p><p>Or simply <strong>click or tap any island label</strong> to travel there. On a phone, use the direction buttons.</p><p>There is no timer and no wrong turn. Every island is open from the beginning.</p><a class="primary-link" href="reading.html">Prefer a page? Open reading mode</a><p class="small">Your visited islands are saved only in this browser. The game is a navigation metaphor, not a quantum simulation.</p></dialog>
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title"><button class="close-button" id="close-help" aria-label="Close instructions">×</button><p class="eyebrow">WELCOME, EXPLORER</p><h2 id="help-title">Seven islands.<br>One new perspective.</h2><p>Walk the stepping-stone paths with <strong>WASD or arrow keys</strong>. Near a landmark, press <strong>E or Enter</strong> to read its field notes.</p><p>Or simply <strong>click or tap any island label</strong> to travel there. On a phone, swipe over the map to scroll, tap an island to travel, or use the direction buttons to walk.</p><p>There is no timer and no wrong turn. Every island is open from the beginning.</p><a class="primary-link" href="reading.html">Prefer a page? Open reading mode</a><p class="small">Your visited islands are saved only in this browser. The game is a navigation metaphor, not a quantum simulation.</p></dialog>
   <noscript><div class="no-script">The interactive map needs JavaScript. <a href="reading.html">Read all field notes here.</a></div></noscript>
 </body>
 </html>

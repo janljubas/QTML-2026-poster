@@ -29,8 +29,8 @@
   let previousFocus = null;
   const keys = new Set();
   const player = {x:740,y:455,direction:1,walking:false};
-  const desktopPositions = [[740,425],[420,355],[790,145],[1125,330],[440,660],[790,685],[1170,650]];
-  const phonePositions = [[345,555],[150,280],[460,95],[530,370],[150,790],[330,1060],[535,880]];
+  const desktopPositions = [[740,425],[790,145],[450,355],[1125,330],[440,660],[790,685],[1170,650]];
+  const phonePositions = [[345,555],[460,95],[150,280],[530,370],[150,790],[330,1060],[535,880]];
   const radiusX = 115, radiusY = 55;
   const px = (x,y,w,h,color) => {ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
   const line = (a,b,color,w=2) => {ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};
@@ -82,7 +82,7 @@
     createLabels();
     islands.forEach(i=>{
       const center=offsetX+i.x*scale;
-      const halfLabel=i.id==='group'?102:87;
+      const halfLabel=i.id==='group'?102:(i.id==='opi'||i.id==='review'?95:87);
       i.button.style.left=`${mobile?Math.max(halfLabel,Math.min(rect.width-halfLabel,center)):center}px`;
       i.button.style.top=`${offsetY+(i.y+70)*scale}px`;
     });
