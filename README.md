@@ -15,7 +15,7 @@ With Node.js 18 or newer installed, run:
 npm run dev
 ```
 
-Open [the companion](http://127.0.0.1:4173/) or [the group website](http://127.0.0.1:4173/group/). Stop the server with Ctrl+C. No dependency installation is needed.
+Open [the companion](http://127.0.0.1:4173/). The group website lives at [quantumquintet.github.io](https://quantumquintet.github.io/). Stop the server with Ctrl+C. No dependency installation is needed.
 
 ## Edit the websites
 
@@ -29,7 +29,7 @@ The world and movement are in `docs/game.js`; its appearance is in `docs/style.c
 
 The group website now has its own [repository](https://github.com/quantumquintet/quantumquintet.github.io). Make future group-site changes there; its README covers editing and publishing.
 
-This repository keeps a copy under `docs/group/` so older links still work. `npm run build:group` rebuilds that copy, and `npm run export:group` exports a snapshot to `build/quantumquintet.github.io/`. These copies do not automatically sync with the standalone site.
+Older `/group/` links forward to the corresponding pages on the new group website. `npm run build:group` regenerates these forwarding pages. The catalog and layout source remain here as a migration snapshot; `npm run export:group` exports that snapshot to `build/quantumquintet.github.io/`. It does not automatically sync with the standalone site.
 
 Run `npm run check` and `npm run test:game` to check links, scripts and game behavior.
 
@@ -41,4 +41,4 @@ The A0 portrait poster is in [poster/poster.tex](poster/poster.tex). Build it wi
 pdflatex -jobname=qtml-poster -output-directory=poster poster/poster.tex
 ```
 
-See the [poster notes](poster/README.md) for Overleaf and print instructions. The QR points to the planned [GitHub Pages website](https://janljubas.github.io/QTML-2026-poster/); check the live destination before printing.
+See the [poster notes](poster/README.md) for Overleaf and print instructions. The printed QR opens the [companion game](https://janljubas.github.io/QTML-2026-poster/); its group island links to the new group website. Keep this companion address working so the printed QR remains valid.

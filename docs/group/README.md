@@ -2,11 +2,13 @@
 
 The group's website is live at [quantumquintet.github.io](https://quantumquintet.github.io/), with its own [repository](https://github.com/quantumquintet/quantumquintet.github.io). Make future group-site edits there.
 
-This folder keeps the four-page version included with the conference companion so older links continue to work. It uses static HTML, local assets and a small amount of JavaScript for navigation and publication filters. The instructions below apply to this copy; the standalone repository has its own README.
+The four HTML pages in this folder forward older links to the matching standalone pages. With JavaScript enabled, they also preserve query filters and section anchors. A meta refresh and a visible link provide fallbacks.
+
+The catalog, assets and original layout source remain as a migration snapshot. The standalone repository has its own README and is the source for future group-site edits.
 
 ## View
 
-Serve the repository's `docs/` folder and open `/group/`. No package installation is needed. The relative paths work under a GitHub Pages project prefix or when the group folder is served at a standalone site's root.
+Open https://quantumquintet.github.io/ for the group homepage. The former `/group/`, `/group/index.html`, `/group/research.html`, `/group/people.html` and `/group/publications.html` addresses forward there or to the matching page.
 
 ## Edit and regenerate
 
@@ -15,7 +17,7 @@ Serve the repository's `docs/` folder and open `/group/`. No package installatio
 - Styles: `docs/group/group.css`.
 - Search, filters and mobile navigation: `docs/group/group.js`.
 
-Run `npm run build:group` after changing the catalog or page layouts. It regenerates all four HTML pages, so direct changes to those pages will be overwritten. The generator uses only Node built-ins.
+Run `npm run build:group` to regenerate the four forwarding pages. Direct HTML edits will be overwritten. The exporter rewrites the output directory to the standalone `/docs` layout, where the same generator renders the full snapshot instead of forwarding. The generator uses only Node built-ins.
 
 ## People
 

@@ -50,4 +50,6 @@ The website repository is https://github.com/quantumquintet/quantumquintet.githu
 
 The website is **https://quantumquintet.github.io/**. This export is a snapshot of the conference repository's copy; compare it with the standalone repository before replacing any newer work. The website uses relative links and needs no CNAME file.
 `);
+// Render the exported snapshot at its standalone /docs root, without legacy forwards.
+execFileSync(process.execPath, [path.join(output, 'scripts', 'build-group.cjs')], { stdio: 'inherit' });
 console.log(`Standalone repository exported to ${output}`);
